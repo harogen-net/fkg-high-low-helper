@@ -6,6 +6,7 @@ node_modules/
 
 # Generated test artifacts
 test-artifacts/
+ss/
 
 # Local environment
 .env

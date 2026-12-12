@@ -33,11 +33,9 @@
 - `play.games.dmm.co.jp/game/flower-x`
 - `high-low-assistant@harogen-net.github.io`
 
-## Source Image
+## Source Image Summary
 
-`ss/Screenshot 2026-12-12 at 20-31-00 FLOWER KNIGHT GIRL ～X指定～ - FANZA GAMES.png`
-
-画像から確認できる要素:
+画像から確認できた要素:
 
 - 4種類のスート一覧
 - 残りカードを示す数字一覧

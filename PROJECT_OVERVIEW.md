@@ -58,8 +58,6 @@
 ```text
 project-root/
 ├── PROJECT_OVERVIEW.md
-├── ss/
-│   └── Screenshot ...png
 └── extension/
     ├── manifest.json
     ├── package.json

@@ -2,7 +2,6 @@
   "cases": [
     {
       "name": "diamond-8-hidden-diamond",
-      "image": "ss/Screenshot 2026-12-12 at 20-31-00 FLOWER KNIGHT GIRL ～X指定～ - FANZA GAMES.png",
       "publicCard": { "suit": "diamond", "rank": 8 },
       "hiddenSuit": "diamond",
       "revealed": {
@@ -14,7 +13,6 @@
     },
     {
       "name": "diamond-6-hidden-spade",
-      "image": "ss/Screenshot 2026-12-12 at 21-22-12 FLOWER KNIGHT GIRL ～X指定～ - FANZA GAMES2.png",
       "publicCard": { "suit": "diamond", "rank": 6 },
       "hiddenSuit": "spade",
       "revealed": {
@@ -26,7 +24,6 @@
     },
     {
       "name": "club-9-hidden-club",
-      "image": "ss/Screenshot 2026-12-12 at 21-22-40 FLOWER KNIGHT GIRL ～X指定～ - FANZA GAMES3.png",
       "publicCard": { "suit": "club", "rank": 9 },
       "hiddenSuit": "club",
       "revealed": {
@@ -38,7 +35,6 @@
     },
     {
       "name": "club-10-hidden-heart",
-      "image": "ss/Screenshot 2026-12-12 at 21-22-55 FLOWER KNIGHT GIRL ～X指定～ - FANZA GAMES4.png",
       "publicCard": { "suit": "club", "rank": 10 },
       "hiddenSuit": "heart",
       "revealed": {
