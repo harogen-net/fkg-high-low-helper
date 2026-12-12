@@ -6,10 +6,13 @@
   "permissions": [
     "activeTab",
     "storage",
-    "tabs"
+    "tabs",
+    "webNavigation"
   ],
   "host_permissions": [
-    "https://play.games.dmm.co.jp/game/flower-x*"
+    "https://play.games.dmm.co.jp/*",
+    "https://osapi.games.dmm.com/*",
+    "https://web.flower-knight-girls.co.jp/*"
   ],
   "browser_specific_settings": {
     "gecko": {
@@ -33,8 +36,12 @@
   "content_scripts": [
     {
       "matches": [
-        "https://play.games.dmm.co.jp/game/flower-x*"
+        "https://play.games.dmm.co.jp/*",
+        "https://osapi.games.dmm.com/*",
+        "https://web.flower-knight-girls.co.jp/*"
       ],
+      "all_frames": true,
+      "run_at": "document_idle",
       "js": [
         "src/shared/gameScreen.js",
         "src/content/content.js"

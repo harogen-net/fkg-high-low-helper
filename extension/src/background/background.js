@@ -33,12 +33,22 @@ browser.runtime.onMessage.addListener(async (message, sender) => {
       startedAt: Date.now()
     });
 
-    await browser.sidebarAction.open();
+    await browser.runtime.sendMessage({
+      type: "SESSION_CHANGED",
+      active: true,
+      tabId: message.tabId
+    }).catch(() => undefined);
+
     return { active: true };
   }
 
   if (message.type === "DEACTIVATE_SESSION") {
     activeSessions.delete(message.tabId);
+    await browser.runtime.sendMessage({
+      type: "SESSION_CHANGED",
+      active: false,
+      tabId: message.tabId
+    }).catch(() => undefined);
     return { active: false };
   }
 

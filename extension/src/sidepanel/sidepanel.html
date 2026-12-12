@@ -17,80 +17,88 @@
       <button id="closeSession" type="button">終了</button>
     </header>
 
-    <section aria-labelledby="captureHeading">
-      <h2 id="captureHeading">状態</h2>
-      <div class="status-row">
-        <span>セッション</span>
-        <strong id="sessionStatus">確認中</strong>
-      </div>
-      <div class="status-row">
-        <span>Canvas数</span>
-        <strong id="canvasCount">未取得</strong>
-      </div>
-      <button id="capture" type="button">画面を解析</button>
-      <canvas id="preview" width="1136" height="640" aria-label="ゲーム画面プレビュー"></canvas>
-    </section>
+    <p id="sessionInactiveMessage" class="session-inactive-message">
+      ポップアップの「ツールを起動」でセッションを開始してください。
+    </p>
 
-    <section aria-labelledby="cardHeading">
-      <h2 id="cardHeading">カード状態</h2>
-      <div class="card-inputs">
-        <label>公開ランク
-          <input id="publicRank" type="number" min="1" max="13" value="" />
-        </label>
-        <label>公開スート
-          <select id="publicSuit">
-            <option value="">未選択</option>
-            <option value="spade">青</option>
-            <option value="heart">赤</option>
-            <option value="diamond">黄</option>
-            <option value="club">緑</option>
-          </select>
-        </label>
-        <label>伏せスート
-          <select id="hiddenSuit">
-            <option value="">未選択</option>
-            <option value="spade">青</option>
-            <option value="heart">赤</option>
-            <option value="diamond">黄</option>
-            <option value="club">緑</option>
-          </select>
-        </label>
-      </div>
-      <button id="calculate" type="button">ハイロー確率を計算</button>
-    </section>
+    <div id="sessionWorkspace" hidden>
+      <section aria-labelledby="captureHeading">
+        <h2 id="captureHeading">状態</h2>
+        <div class="status-row">
+          <span>セッション</span>
+          <strong id="sessionStatus">確認中</strong>
+        </div>
+        <div class="status-row">
+          <span>Canvas数</span>
+          <strong id="canvasCount">未取得</strong>
+        </div>
+        <button id="capture" type="button">画面を解析</button>
+        <canvas id="preview" width="1136" height="640" aria-label="ゲーム画面プレビュー"></canvas>
+        <button id="exportCapture" type="button" disabled>校正画像を保存</button>
+      </section>
 
-    <section aria-labelledby="policyHeading">
-      <h2 id="policyHeading">判断ポリシー</h2>
-      <div class="card-inputs">
-        <label>基準勝率
-          <input id="baseThreshold" type="number" min="50" max="100" step="1" value="95" />
-        </label>
-        <label>蓄積勝利数
-          <input id="accumulatedWins" type="number" min="0" max="100000" step="1" value="0" />
-        </label>
-        <label>勝利ごとの閾値上昇
-          <input id="penaltyPerWin" type="number" min="0" max="5" step="0.1" value="0" />
-        </label>
-        <label>動的閾値
-          <select id="dynamicEnabled">
-            <option value="false">無効</option>
-            <option value="true">有効</option>
-          </select>
-        </label>
-      </div>
-    </section>
+      <section aria-labelledby="cardHeading">
+        <h2 id="cardHeading">カード状態</h2>
+        <p id="detectionStatus" class="detection-status">公開ランクは常に手動入力します。推定スート候補を参考にしてください。</p>
+        <div class="card-inputs">
+          <label>公開ランク
+            <input id="publicRank" type="number" min="1" max="13" value="" />
+          </label>
+          <label>公開スート
+            <select id="publicSuit">
+              <option value="">未選択</option>
+              <option value="spade">青</option>
+              <option value="heart">赤</option>
+              <option value="diamond">黄</option>
+              <option value="club">緑</option>
+            </select>
+          </label>
+          <label>伏せスート
+            <select id="hiddenSuit">
+              <option value="">未選択</option>
+              <option value="spade">青</option>
+              <option value="heart">赤</option>
+              <option value="diamond">黄</option>
+              <option value="club">緑</option>
+            </select>
+          </label>
+        </div>
+        <button id="calculate" type="button">ハイロー確率を計算</button>
+      </section>
 
-    <section aria-labelledby="tableHeading">
-      <h2 id="tableHeading">スート別残り状態</h2>
-      <div id="tableStatus" class="table-status"></div>
-    </section>
+      <section aria-labelledby="policyHeading">
+        <h2 id="policyHeading">判断ポリシー</h2>
+        <div class="card-inputs">
+          <label>基準勝率
+            <input id="baseThreshold" type="number" min="50" max="100" step="1" value="95" />
+          </label>
+          <label>蓄積勝利数
+            <input id="accumulatedWins" type="number" min="0" max="100000" step="1" value="0" />
+          </label>
+          <label>勝利ごとの閾値上昇
+            <input id="penaltyPerWin" type="number" min="0" max="5" step="0.1" value="0" />
+          </label>
+          <label>動的閾値
+            <select id="dynamicEnabled">
+              <option value="false">無効</option>
+              <option value="true">有効</option>
+            </select>
+          </label>
+        </div>
+      </section>
 
-    <section aria-labelledby="resultHeading">
-      <h2 id="resultHeading">判断結果</h2>
-      <div class="empty-result">
-        ゲームルール確定後に、ハイロー判定を表示します。
-      </div>
-    </section>
+      <section aria-labelledby="tableHeading">
+        <h2 id="tableHeading">スート別残り状態</h2>
+        <div id="tableStatus" class="table-status"></div>
+      </section>
+
+      <section aria-labelledby="resultHeading">
+        <h2 id="resultHeading">判断結果</h2>
+        <div class="empty-result">
+          ゲームルール確定後に、ハイロー判定を表示します。
+        </div>
+      </section>
+    </div>
   </main>
   <script src="../shared/gameScreen.js"></script>
   <script type="module" src="sidepanel.js"></script>

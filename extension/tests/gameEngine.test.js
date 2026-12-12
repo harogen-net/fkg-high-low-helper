@@ -4,9 +4,9 @@ import test from "node:test";
 import {
   calculateDecision,
   createInitialDeck,
-  setCardState,
   evaluateAction,
-  getDynamicThreshold
+  getDynamicThreshold,
+  setCardState
 } from "../src/game/gameEngine.js";
 
 const fixture = JSON.parse(

@@ -1,21 +1,48 @@
 const OVERLAY_ID = "high-low-assistant-overlay";
 
+function getPageRelativeRect(rect) {
+  let currentWindow = window;
+  let x = rect.x;
+  let y = rect.y;
+
+  while (currentWindow !== currentWindow.parent) {
+    try {
+      const frame = currentWindow.frameElement;
+      if (!frame) break;
+      const frameRect = frame.getBoundingClientRect();
+      x += frameRect.x;
+      y += frameRect.y;
+      currentWindow = currentWindow.parent;
+    } catch {
+      break;
+    }
+  }
+
+  const width = rect.width;
+  const height = rect.height;
+  const aspectRatio = height > 0 ? width / height : 0;
+
+  return {
+    x,
+    y,
+    width,
+    height,
+    area: width * height,
+    aspectRatio,
+    baseMatch: Math.abs(aspectRatio - 1136 / 640)
+  };
+}
+
 function getLargestCanvasRect() {
   const canvases = [...document.querySelectorAll("canvas")];
 
   return canvases
     .map((canvas) => {
       const rect = canvas.getBoundingClientRect();
-      return {
-        x: rect.x,
-        y: rect.y,
-        width: rect.width,
-        height: rect.height,
-        area: rect.width * rect.height
-      };
+      return getPageRelativeRect(rect);
     })
-    .filter((rect) => rect.width > 100 && rect.height > 100)
-    .sort((a, b) => b.area - a.area)[0] ?? null;
+    .filter((rect) => rect.width > 10 && rect.height > 10)
+    .sort((a, b) => a.baseMatch - b.baseMatch || b.area - a.area)[0] ?? null;
 }
 
 function ensureOverlay(canvasRect) {
@@ -122,25 +149,55 @@ browser.runtime.onMessage.addListener((message) => {
   }
 
   if (message.type === "REQUEST_CAPTURE") {
+    const gameFrame = document.querySelector("iframe#game_frame");
+    const gameFrameRect = gameFrame
+      ? (() => {
+          const rect = getPageRelativeRect(gameFrame.getBoundingClientRect());
+          const left = Math.max(0, rect.x);
+          const top = Math.max(0, rect.y);
+          const right = Math.min(window.innerWidth, rect.x + rect.width);
+          const bottom = Math.min(window.innerHeight, rect.y + rect.height);
+          const width = Math.max(0, right - left);
+          const height = Math.max(0, bottom - top);
+
+          return {
+            x: left,
+            y: top,
+            width,
+            height,
+            area: width * height,
+            visible: width > 10 && height > 10
+          };
+        })()
+      : null;
+
     const canvases = [...document.querySelectorAll("canvas")];
     const candidates = canvases
       .map((canvas) => {
         const rect = canvas.getBoundingClientRect();
-        return {
-          x: rect.x,
-          y: rect.y,
-          width: rect.width,
-          height: rect.height,
-          area: rect.width * rect.height
-        };
+        return getPageRelativeRect(rect);
       })
-      .filter((rect) => rect.width > 100 && rect.height > 100)
-      .sort((a, b) => b.area - a.area);
+      .filter((rect) => rect.width > 10 && rect.height > 10)
+      .sort((a, b) => a.baseMatch - b.baseMatch || b.area - a.area);
+
+    const fallbackRect = null;
+
+    const visibleCanvas = candidates.find((candidate) =>
+      candidate.x >= -1 &&
+      candidate.y >= -1 &&
+      candidate.x + candidate.width <= window.innerWidth + 1 &&
+      candidate.y + candidate.height <= window.innerHeight + 1
+    ) ?? null;
 
     return Promise.resolve({
-      ready: candidates.length > 0,
+      ready: visibleCanvas !== null,
       canvasCount: canvases.length,
-      screenRect: candidates[0] ?? null,
+      canvasCandidates: candidates,
+      screenRect: visibleCanvas,
+      viewport: { width: window.innerWidth, height: window.innerHeight },
+      frameUrl: location.href,
+      frameInTab: window !== window.parent,
+      gameFrameRect,
       baseWidth: globalThis.GameScreen?.baseWidth ?? 1136,
       baseHeight: globalThis.GameScreen?.baseHeight ?? 640
     });
