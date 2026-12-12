@@ -71,6 +71,52 @@ section button {
   margin-top: 12px;
 }
 
+#preview {
+  width: 100%;
+  margin-top: 12px;
+  border: 1px solid #ccd5c9;
+  background: #202720;
+}
+
+.card-inputs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.card-inputs label {
+  display: grid;
+  gap: 5px;
+  font-size: 12px;
+}
+
+.card-inputs input,
+.card-inputs select {
+  min-width: 0;
+  height: 36px;
+  border: 1px solid #aeb8ad;
+  border-radius: 6px;
+  background: white;
+  font: inherit;
+}
+
+.table-status {
+  display: grid;
+  grid-template-columns: repeat(13, 1fr);
+  gap: 2px;
+}
+
+.table-cell {
+  aspect-ratio: 1;
+  border: 1px solid #bbc5ba;
+  background: #eef2ea;
+}
+
+.table-cell.revealed {
+  border-color: #111;
+  background: #242724;
+}
+
 .empty-result {
   min-height: 72px;
   display: flex;

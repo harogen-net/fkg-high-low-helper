@@ -46,6 +46,13 @@ browser.runtime.onMessage.addListener(async (message, sender) => {
     return { active: activeSessions.has(message.tabId) };
   }
 
+  if (message.type === "CAPTURE_VISIBLE_TAB") {
+    const tab = await browser.tabs.get(message.tabId);
+    return {
+      dataUrl: await browser.tabs.captureVisibleTab(tab.windowId, { format: "png" })
+    };
+  }
+
   return undefined;
 });
 

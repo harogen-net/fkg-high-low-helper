@@ -25,7 +25,41 @@
           <span>Canvas数</span>
           <strong id="canvasCount">未取得</strong>
         </div>
-        <button id="capture" type="button">キャプチャ確認</button>
+        <button id="capture" type="button">画面を解析</button>
+        <canvas id="preview" width="1136" height="640" aria-label="ゲーム画面プレビュー"></canvas>
+      </section>
+
+      <section aria-labelledby="cardHeading">
+        <h2 id="cardHeading">カード状態</h2>
+        <div class="card-inputs">
+          <label>公開ランク
+            <input id="publicRank" type="number" min="1" max="13" value="" />
+          </label>
+          <label>公開スート
+            <select id="publicSuit">
+              <option value="">未選択</option>
+              <option value="spade">青</option>
+              <option value="heart">赤</option>
+              <option value="diamond">黄</option>
+              <option value="club">緑</option>
+            </select>
+          </label>
+          <label>伏せスート
+            <select id="hiddenSuit">
+              <option value="">未選択</option>
+              <option value="spade">青</option>
+              <option value="heart">赤</option>
+              <option value="diamond">黄</option>
+              <option value="club">緑</option>
+            </select>
+          </label>
+        </div>
+        <button id="calculate" type="button">ハイロー確率を計算</button>
+      </section>
+
+      <section aria-labelledby="tableHeading">
+        <h2 id="tableHeading">スート別残り状態</h2>
+        <div id="tableStatus" class="table-status"></div>
       </section>
 
       <section aria-labelledby="resultHeading">
@@ -35,6 +69,7 @@
         </div>
       </section>
     </main>
+    <script src="../shared/gameScreen.js"></script>
     <script src="sidepanel.js"></script>
   </body>
 </html>

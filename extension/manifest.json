@@ -25,7 +25,7 @@
   "content_scripts": [
     {
       "matches": ["https://play.games.dmm.co.jp/game/flower-x*"],
-      "js": ["src/content/content.js"]
+      "js": ["src/shared/gameScreen.js", "src/content/content.js"]
     }
   ]
 }
