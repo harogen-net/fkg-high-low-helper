@@ -1,4 +1,7 @@
-import { calculateDecision as calculateGameDecision } from "../game/gameEngine.js";
+import {
+  calculateDecision as calculateGameDecision,
+  evaluateAction
+} from "../game/gameEngine.js";
 
 const sessionStatus = document.querySelector("#sessionStatus");
 const canvasCount = document.querySelector("#canvasCount");
@@ -8,6 +11,10 @@ const preview = document.querySelector("#preview");
 const publicRankInput = document.querySelector("#publicRank");
 const publicSuitInput = document.querySelector("#publicSuit");
 const hiddenSuitInput = document.querySelector("#hiddenSuit");
+const baseThresholdInput = document.querySelector("#baseThreshold");
+const accumulatedWinsInput = document.querySelector("#accumulatedWins");
+const penaltyPerWinInput = document.querySelector("#penaltyPerWin");
+const dynamicEnabledInput = document.querySelector("#dynamicEnabled");
 const calculateButton = document.querySelector("#calculate");
 const tableStatus = document.querySelector("#tableStatus");
 const result = document.querySelector(".empty-result");
@@ -86,27 +93,49 @@ function calculateDecision() {
     hiddenSuit
   );
 
+  const policy = {
+    baseThreshold: Number(baseThresholdInput.value),
+    accumulatedWins: Number(accumulatedWinsInput.value),
+    penaltyPerWin: Number(penaltyPerWinInput.value),
+    dynamicEnabled: dynamicEnabledInput.value === "true"
+  };
+
+  await browser.storage.local.set({ decisionPolicy: policy });
+
+  const action = evaluateAction(decision, policy);
   const candidates = decision.candidates;
 
-  if (decision.recommendation === "game-set") {
+  if (action.action === "game-set") {
     result.textContent = "このスートでは残り候補カードがありません。ゲームセットを確認してください。";
     return;
   }
 
-  const recommended = decision.recommendation === "equal"
-    ? "どちらでも同確率"
-    : decision.recommendation === "high"
-      ? "ハイ"
-      : "ロー";
+  const labels = {
+    high: "ハイ",
+    low: "ロー",
+    pass: "パス",
+    equal: "どちらでも同確率"
+  };
 
   result.innerHTML = `
-    <strong>推奨: ${recommended}</strong><br>
+    <strong>推奨: ${labels[action.action]}</strong>${action.guaranteed ? "（勝利確定）" : ""}<br>
     ハイ勝率 ${(decision.highWinProbability * 100).toFixed(1)}% / ロー勝率 ${(decision.lowWinProbability * 100).toFixed(1)}%<br>
+    判定閾値 ${(action.threshold * 100).toFixed(1)}%<br>
     候補 ${candidates.length}枚（ハイ${decision.highCandidateCount}・ロー${decision.lowCandidateCount}・同数${decision.equalCandidateCount}）
   `;
 }
 
 async function initialize() {
+  const stored = await browser.storage.local.get("decisionPolicy");
+  const policy = stored.decisionPolicy;
+
+  if (policy) {
+    baseThresholdInput.value = String(policy.baseThreshold ?? 95);
+    accumulatedWinsInput.value = String(policy.accumulatedWins ?? 0);
+    penaltyPerWinInput.value = String(policy.penaltyPerWin ?? 0);
+    dynamicEnabledInput.value = policy.dynamicEnabled ? "true" : "false";
+  }
+
   const tabs = await browser.tabs.query({ active: true, currentWindow: true });
   const tab = tabs[0];
 

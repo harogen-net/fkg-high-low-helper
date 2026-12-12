@@ -4,7 +4,9 @@ import test from "node:test";
 import {
   calculateDecision,
   createInitialDeck,
-  setCardState
+  setCardState,
+  evaluateAction,
+  getDynamicThreshold
 } from "../src/game/gameEngine.js";
 
 const fixture = JSON.parse(
@@ -56,6 +58,56 @@ test("attached screenshot fixture covers all four hidden suits", () => {
 
     assert.ok(decision.candidates.length >= 0);
   }
+});
+
+test("base threshold recommends pass below 95 percent", () => {
+  const decision = {
+    recommendation: "high",
+    highWinProbability: 0.94,
+    lowWinProbability: 0.06
+  };
+
+  assert.equal(evaluateAction(decision, { baseThreshold: 95 }).action, "pass");
+});
+
+test("base threshold recommends high at 95 percent", () => {
+  const decision = {
+    recommendation: "high",
+    highWinProbability: 0.95,
+    lowWinProbability: 0.05
+  };
+
+  assert.equal(evaluateAction(decision, { baseThreshold: 95 }).action, "high");
+});
+
+test("guaranteed wins override threshold", () => {
+  const decision = {
+    recommendation: "low",
+    highWinProbability: 0,
+    lowWinProbability: 1
+  };
+
+  assert.equal(evaluateAction(decision, { baseThreshold: 100 }).action, "low");
+  assert.equal(evaluateAction(decision, { baseThreshold: 100 }).guaranteed, true);
+});
+
+test("accumulated wins raise the threshold dynamically", () => {
+  const policy = {
+    baseThreshold: 95,
+    dynamicEnabled: true,
+    accumulatedWins: 10,
+    penaltyPerWin: 0.5
+  };
+
+  assert.equal(getDynamicThreshold(policy), 1);
+
+  const decision = {
+    recommendation: "high",
+    highWinProbability: 0.98,
+    lowWinProbability: 0.02
+  };
+
+  assert.equal(evaluateAction(decision, policy).action, "pass");
 });
 
 test("no remaining candidates indicates game set", () => {

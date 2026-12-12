@@ -59,6 +59,27 @@
       <button id="calculate" type="button">ハイロー確率を計算</button>
     </section>
 
+    <section aria-labelledby="policyHeading">
+      <h2 id="policyHeading">判断ポリシー</h2>
+      <div class="card-inputs">
+        <label>基準勝率
+          <input id="baseThreshold" type="number" min="50" max="100" step="1" value="95" />
+        </label>
+        <label>蓄積勝利数
+          <input id="accumulatedWins" type="number" min="0" max="100000" step="1" value="0" />
+        </label>
+        <label>勝利ごとの閾値上昇
+          <input id="penaltyPerWin" type="number" min="0" max="5" step="0.1" value="0" />
+        </label>
+        <label>動的閾値
+          <select id="dynamicEnabled">
+            <option value="false">無効</option>
+            <option value="true">有効</option>
+          </select>
+        </label>
+      </div>
+    </section>
+
     <section aria-labelledby="tableHeading">
       <h2 id="tableHeading">スート別残り状態</h2>
       <div id="tableStatus" class="table-status"></div>
