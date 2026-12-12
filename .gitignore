@@ -4,6 +4,9 @@ extension/dist/
 # Dependencies
 node_modules/
 
+# Generated test artifacts
+test-artifacts/
+
 # Local environment
 .env
 .env.*

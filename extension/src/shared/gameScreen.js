@@ -6,9 +6,9 @@ const SUITS = ["spade", "heart", "diamond", "club"];
 const SCREEN_PROFILE = {
   baseWidth: BASE_WIDTH,
   baseHeight: BASE_HEIGHT,
-  publicCard: { x: 0.178, y: 0.350, width: 0.147, height: 0.370 },
-  hiddenCard: { x: 0.489, y: 0.347, width: 0.148, height: 0.373 },
-  suitTable: { x: 0.843, y: 0.025, width: 0.114, height: 0.261 }
+  publicCard: { x: 0.186, y: 0.350, width: 0.139, height: 0.347 },
+  hiddenCard: { x: 0.511, y: 0.347, width: 0.135, height: 0.351 },
+  suitTable: { x: 0.716, y: 0.022, width: 0.277, height: 0.275 }
 };
 
 function rectAt(rect) {

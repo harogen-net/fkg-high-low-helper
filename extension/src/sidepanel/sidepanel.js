@@ -1,3 +1,5 @@
+import { calculateDecision as calculateGameDecision } from "../game/gameEngine.js";
+
 const sessionStatus = document.querySelector("#sessionStatus");
 const canvasCount = document.querySelector("#canvasCount");
 const captureButton = document.querySelector("#capture");
@@ -78,31 +80,29 @@ function calculateDecision() {
   }
   renderTable();
 
-  const candidates = [];
-  for (let rank = 1; rank <= 13; rank += 1) {
-    if (cellStates.get(`${hiddenSuit}-${rank}`) === "remaining") {
-      candidates.push({ suit: hiddenSuit, rank });
-    }
-  }
+  const decision = calculateGameDecision(
+    cellStates,
+    { suit: publicSuit, rank: publicRank },
+    hiddenSuit
+  );
 
-  if (candidates.length === 0) {
+  const candidates = decision.candidates;
+
+  if (decision.recommendation === "game-set") {
     result.textContent = "このスートでは残り候補カードがありません。ゲームセットを確認してください。";
     return;
   }
 
-  const equal = candidates.filter((card) => card.rank === publicRank).length;
-  const high = candidates.filter((card) => card.rank > publicRank).length;
-  const low = candidates.filter((card) => card.rank < publicRank).length;
-  const highWin = high + equal;
-  const lowWin = low + equal;
-  const highProbability = highWin / candidates.length;
-  const lowProbability = lowWin / candidates.length;
-  const recommended = highProbability === lowProbability ? "どちらでも同確率" : highProbability > lowProbability ? "ハイ" : "ロー";
+  const recommended = decision.recommendation === "equal"
+    ? "どちらでも同確率"
+    : decision.recommendation === "high"
+      ? "ハイ"
+      : "ロー";
 
   result.innerHTML = `
     <strong>推奨: ${recommended}</strong><br>
-    ハイ勝率 ${(highProbability * 100).toFixed(1)}% / ロー勝率 ${(lowProbability * 100).toFixed(1)}%<br>
-    候補 ${candidates.length}枚（ハイ${high}・ロー${low}・同数${equal}）
+    ハイ勝率 ${(decision.highWinProbability * 100).toFixed(1)}% / ロー勝率 ${(decision.lowWinProbability * 100).toFixed(1)}%<br>
+    候補 ${candidates.length}枚（ハイ${decision.highCandidateCount}・ロー${decision.lowCandidateCount}・同数${decision.equalCandidateCount}）
   `;
 }
 
