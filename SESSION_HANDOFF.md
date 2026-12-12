@@ -15,7 +15,7 @@
 
 ## Git状態
 
-- 初回コミット作成済み: `c31d34b Initial commit: Firefox extension scaffold`
+- 初回コミット作成済み: `be80e43 Initial commit: Firefox extension scaffold`
 - リモートリポジトリ未設定
 - 作業ツリーはクリーン
 

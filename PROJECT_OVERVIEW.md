@@ -150,7 +150,7 @@ Firefox拡張のビルド後は、対象ページを再読み込みまたは拡�
 ## Git状態
 
 - リポジトリ初期化済み
-- 初回コミット済み: `c31d34b Initial commit: Firefox extension scaffold`
+- 初回コミット済み: `be80e43 Initial commit: Firefox extension scaffold`
 - 現在のブランチ: `master`
 - リモートリポジトリ未設定
 - 作業ツリーがクリーンな状態で開始できる
