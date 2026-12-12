@@ -152,7 +152,7 @@ Firefox拡張のビルド後は、対象ページを再読み込みまたは拡�
 - リポジトリ初期化済み
 - 初回コミット済み: `be80e43 Initial commit: Firefox extension scaffold`
 - 現在のブランチ: `master`
-- リモートリポジトリ未設定
+- リモートリポジトリ: `origin` / `https://github.com/harogen-net/fkg-high-low-helper.git`
 - 作業ツリーがクリーンな状態で開始できる
 
 ## 未決事項

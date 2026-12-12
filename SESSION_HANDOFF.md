@@ -16,7 +16,7 @@
 ## Git状態
 
 - 初回コミット作成済み: `be80e43 Initial commit: Firefox extension scaffold`
-- リモートリポジトリ未設定
+- リモートリポジトリ: `origin` / `https://github.com/harogen-net/fkg-high-low-helper.git`
 - 作業ツリーはクリーン
 
 ## 現在の制約
