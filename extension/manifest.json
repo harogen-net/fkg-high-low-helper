@@ -3,8 +3,14 @@
   "name": "High-Low Assistant",
   "version": "0.1.0",
   "description": "Canvas game high-low decision support tool",
-  "permissions": ["activeTab", "storage", "tabs"],
-  "host_permissions": ["https://play.games.dmm.co.jp/game/flower-x*"],
+  "permissions": [
+    "activeTab",
+    "storage",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://play.games.dmm.co.jp/game/flower-x*"
+  ],
   "browser_specific_settings": {
     "gecko": {
       "id": "high-low-assistant@harogen-net.github.io",
@@ -20,12 +26,19 @@
     "default_panel": "src/sidepanel/sidepanel.html"
   },
   "background": {
-    "scripts": ["src/background/background.js"]
+    "scripts": [
+      "src/background/background.js"
+    ]
   },
   "content_scripts": [
     {
-      "matches": ["https://play.games.dmm.co.jp/game/flower-x*"],
-      "js": ["src/shared/gameScreen.js", "src/content/content.js"]
+      "matches": [
+        "https://play.games.dmm.co.jp/game/flower-x*"
+      ],
+      "js": [
+        "src/shared/gameScreen.js",
+        "src/content/content.js"
+      ]
     }
   ]
 }

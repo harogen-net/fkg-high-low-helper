@@ -2,46 +2,142 @@
   "cases": [
     {
       "name": "diamond-8-hidden-diamond",
-      "publicCard": { "suit": "diamond", "rank": 8 },
+      "publicCard": {
+        "suit": "diamond",
+        "rank": 8
+      },
       "hiddenSuit": "diamond",
       "revealed": {
-        "spade": [6, 9],
-        "heart": [3, 5, 11, 12, 13],
-        "diamond": [4, 5, 7, 8, 10, 12, 13],
-        "club": [6]
+        "spade": [
+          6,
+          9
+        ],
+        "heart": [
+          3,
+          5,
+          11,
+          12,
+          13
+        ],
+        "diamond": [
+          4,
+          5,
+          7,
+          8,
+          10,
+          12,
+          13
+        ],
+        "club": [
+          6
+        ]
       }
     },
     {
       "name": "diamond-6-hidden-spade",
-      "publicCard": { "suit": "diamond", "rank": 6 },
+      "publicCard": {
+        "suit": "diamond",
+        "rank": 6
+      },
       "hiddenSuit": "spade",
       "revealed": {
-        "spade": [6, 9],
-        "heart": [3, 5, 13],
-        "diamond": [2, 4, 5, 6, 7, 8, 10, 12, 13],
-        "club": [6]
+        "spade": [
+          6,
+          9
+        ],
+        "heart": [
+          3,
+          5,
+          13
+        ],
+        "diamond": [
+          2,
+          4,
+          5,
+          6,
+          7,
+          8,
+          10,
+          12,
+          13
+        ],
+        "club": [
+          6
+        ]
       }
     },
     {
       "name": "club-9-hidden-club",
-      "publicCard": { "suit": "club", "rank": 9 },
+      "publicCard": {
+        "suit": "club",
+        "rank": 9
+      },
       "hiddenSuit": "club",
       "revealed": {
-        "spade": [6, 9, 10, 12],
-        "heart": [3, 5, 13],
-        "diamond": [2, 4, 5, 6, 7, 8, 9, 10, 12, 13],
-        "club": [6, 9]
+        "spade": [
+          6,
+          9,
+          10,
+          12
+        ],
+        "heart": [
+          3,
+          5,
+          13
+        ],
+        "diamond": [
+          2,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          12,
+          13
+        ],
+        "club": [
+          6,
+          9
+        ]
       }
     },
     {
       "name": "club-10-hidden-heart",
-      "publicCard": { "suit": "club", "rank": 10 },
+      "publicCard": {
+        "suit": "club",
+        "rank": 10
+      },
       "hiddenSuit": "heart",
       "revealed": {
-        "spade": [6, 9, 10, 12],
-        "heart": [3, 5, 13],
-        "diamond": [2, 4, 5, 6, 7, 8, 9, 10, 12, 13],
-        "club": [6, 10]
+        "spade": [
+          6,
+          9,
+          10,
+          12
+        ],
+        "heart": [
+          3,
+          5,
+          13
+        ],
+        "diamond": [
+          2,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          12,
+          13
+        ],
+        "club": [
+          6,
+          10
+        ]
       }
     }
   ]

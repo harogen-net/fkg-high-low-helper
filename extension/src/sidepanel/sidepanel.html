@@ -1,75 +1,78 @@
 <!doctype html>
 <html lang="ja">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="sidepanel.css" />
-  </head>
-  <body>
-    <main>
-      <header>
-        <div>
-          <p class="eyebrow">SESSION</p>
-          <h1>High-Low Assistant</h1>
-        </div>
-        <button id="closeSession" type="button">終了</button>
-      </header>
 
-      <section aria-labelledby="captureHeading">
-        <h2 id="captureHeading">状態</h2>
-        <div class="status-row">
-          <span>セッション</span>
-          <strong id="sessionStatus">確認中</strong>
-        </div>
-        <div class="status-row">
-          <span>Canvas数</span>
-          <strong id="canvasCount">未取得</strong>
-        </div>
-        <button id="capture" type="button">画面を解析</button>
-        <canvas id="preview" width="1136" height="640" aria-label="ゲーム画面プレビュー"></canvas>
-      </section>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="sidepanel.css" />
+</head>
 
-      <section aria-labelledby="cardHeading">
-        <h2 id="cardHeading">カード状態</h2>
-        <div class="card-inputs">
-          <label>公開ランク
-            <input id="publicRank" type="number" min="1" max="13" value="" />
-          </label>
-          <label>公開スート
-            <select id="publicSuit">
-              <option value="">未選択</option>
-              <option value="spade">青</option>
-              <option value="heart">赤</option>
-              <option value="diamond">黄</option>
-              <option value="club">緑</option>
-            </select>
-          </label>
-          <label>伏せスート
-            <select id="hiddenSuit">
-              <option value="">未選択</option>
-              <option value="spade">青</option>
-              <option value="heart">赤</option>
-              <option value="diamond">黄</option>
-              <option value="club">緑</option>
-            </select>
-          </label>
-        </div>
-        <button id="calculate" type="button">ハイロー確率を計算</button>
-      </section>
+<body>
+  <main>
+    <header>
+      <div>
+        <p class="eyebrow">SESSION</p>
+        <h1>High-Low Assistant</h1>
+      </div>
+      <button id="closeSession" type="button">終了</button>
+    </header>
 
-      <section aria-labelledby="tableHeading">
-        <h2 id="tableHeading">スート別残り状態</h2>
-        <div id="tableStatus" class="table-status"></div>
-      </section>
+    <section aria-labelledby="captureHeading">
+      <h2 id="captureHeading">状態</h2>
+      <div class="status-row">
+        <span>セッション</span>
+        <strong id="sessionStatus">確認中</strong>
+      </div>
+      <div class="status-row">
+        <span>Canvas数</span>
+        <strong id="canvasCount">未取得</strong>
+      </div>
+      <button id="capture" type="button">画面を解析</button>
+      <canvas id="preview" width="1136" height="640" aria-label="ゲーム画面プレビュー"></canvas>
+    </section>
 
-      <section aria-labelledby="resultHeading">
-        <h2 id="resultHeading">判断結果</h2>
-        <div class="empty-result">
-          ゲームルール確定後に、ハイロー判定を表示します。
-        </div>
-      </section>
-    </main>
-    <script src="../shared/gameScreen.js"></script>
-    <script type="module" src="sidepanel.js"></script>
-  </body>
+    <section aria-labelledby="cardHeading">
+      <h2 id="cardHeading">カード状態</h2>
+      <div class="card-inputs">
+        <label>公開ランク
+          <input id="publicRank" type="number" min="1" max="13" value="" />
+        </label>
+        <label>公開スート
+          <select id="publicSuit">
+            <option value="">未選択</option>
+            <option value="spade">青</option>
+            <option value="heart">赤</option>
+            <option value="diamond">黄</option>
+            <option value="club">緑</option>
+          </select>
+        </label>
+        <label>伏せスート
+          <select id="hiddenSuit">
+            <option value="">未選択</option>
+            <option value="spade">青</option>
+            <option value="heart">赤</option>
+            <option value="diamond">黄</option>
+            <option value="club">緑</option>
+          </select>
+        </label>
+      </div>
+      <button id="calculate" type="button">ハイロー確率を計算</button>
+    </section>
+
+    <section aria-labelledby="tableHeading">
+      <h2 id="tableHeading">スート別残り状態</h2>
+      <div id="tableStatus" class="table-status"></div>
+    </section>
+
+    <section aria-labelledby="resultHeading">
+      <h2 id="resultHeading">判断結果</h2>
+      <div class="empty-result">
+        ゲームルール確定後に、ハイロー判定を表示します。
+      </div>
+    </section>
+  </main>
+  <script src="../shared/gameScreen.js"></script>
+  <script type="module" src="sidepanel.js"></script>
+</body>
+
 </html>

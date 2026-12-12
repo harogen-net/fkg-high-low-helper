@@ -1,11 +1,11 @@
-import test from "node:test";
 import assert from "node:assert";
+import { readFileSync } from "node:fs";
+import test from "node:test";
 import {
   calculateDecision,
   createInitialDeck,
   setCardState
 } from "../src/game/gameEngine.js";
-import { readFileSync } from "node:fs";
 
 const fixture = JSON.parse(
   readFileSync(new URL("./attachedScreenshot.fixture.json", import.meta.url), "utf8")
