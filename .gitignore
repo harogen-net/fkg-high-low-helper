@@ -1,0 +1,14 @@
+# Extension build output
+extension/dist/
+
+# Dependencies
+node_modules/
+
+# Local environment
+.env
+.env.*
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/

@@ -1,0 +1,59 @@
+# Session Handoff
+
+最終更新: 2026-12-12
+
+## 完了した作業
+
+- Firefox拡張機能の最小プロジェクトを作成
+- Manifest V3相当のマニフェストを作成
+- 対象URL判定のプレースホルダーを設定
+- ポップアップ、サイドバー、Background、Content Scriptを作成
+- セッション開始・終了メッセージを追加
+- Canvas数確認の疎通を追加
+- 静的ビルドで `dist/` を生成
+- ビルド成功と主要エントリーポイントを確認
+
+## Git状態
+
+- 初回コミット作成済み: `c31d34b Initial commit: Firefox extension scaffold`
+- リモートリポジトリ未設定
+- 作業ツリーはクリーン
+
+## 現在の制約
+
+- 対象URLは `example.invalid`
+- 対象ホスト設定が複数ファイルに重複
+- カード認識は未実装
+- ゲームルールは未確認
+- 確率計算は未実装
+- タブ全体キャプチャではなくCanvas領域キャプチャも未実装
+
+## 次セッションでやること
+
+実URLと画面取得方式を確認した時点で、次を実装する。
+
+1. 対象URLを設定へ反映
+2. 対象ページのCanvas情報を取得
+3. 実画面を基準にカード領域座標を定義
+4. 手動カード入力と状態管理を追加
+
+ルール確定前は、確率エンジンへゲーム固有分岐を追加しない。
+
+## 再開コマンド
+
+```powershell
+cd X:\myDocument\workInProgress\high_low\extension
+npm run build
+```
+
+読み込み先:
+
+```text
+about:debugging#/runtime/this-firefox
+```
+
+選択ファイル:
+
+```text
+X:\myDocument\workInProgress\high_low\extension\dist\manifest.json
+```

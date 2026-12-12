@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "High-Low Assistant",
+  "version": "0.1.0",
+  "description": "Canvas game high-low decision support tool",
+  "permissions": ["activeTab", "storage", "tabs"],
+  "host_permissions": ["https://example.invalid/*"],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "high-low-assistant@example.invalid",
+      "strict_min_version": "109.0"
+    }
+  },
+  "action": {
+    "default_title": "High-Low Assistant",
+    "default_popup": "src/popup/popup.html"
+  },
+  "sidebar_action": {
+    "default_title": "High-Low Assistant",
+    "default_panel": "src/sidepanel/sidepanel.html"
+  },
+  "background": {
+    "scripts": ["src/background/background.js"]
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://example.invalid/*"],
+      "js": ["src/content/content.js"]
+    }
+  ]
+}

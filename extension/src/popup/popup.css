@@ -1,0 +1,39 @@
+body {
+  width: 280px;
+  margin: 0;
+  color: #1f2923;
+  background: #f4f6f2;
+  font-family: "Segoe UI", sans-serif;
+}
+
+main {
+  padding: 16px;
+}
+
+h1 {
+  margin: 0 0 12px;
+  font-size: 17px;
+}
+
+p {
+  min-height: 40px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+button {
+  width: 100%;
+  min-height: 38px;
+  border: 1px solid #315d42;
+  border-radius: 6px;
+  color: white;
+  background: #315d42;
+  font: inherit;
+  cursor: pointer;
+}
+
+button:disabled {
+  border-color: #aab3ad;
+  background: #aab3ad;
+  cursor: default;
+}

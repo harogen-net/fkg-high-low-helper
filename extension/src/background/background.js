@@ -1,0 +1,45 @@
+const enabledHosts = ["example.invalid"];
+
+function isEnabledUrl(url) {
+  if (!url) return false;
+
+  try {
+    return enabledHosts.includes(new URL(url).hostname);
+  } catch {
+    return false;
+  }
+}
+
+const activeSessions = new Map();
+
+browser.runtime.onMessage.addListener(async (message, sender) => {
+  if (message.type === "ACTIVATE_SESSION") {
+    const tab = await browser.tabs.get(message.tabId);
+
+    if (!isEnabledUrl(tab.url)) {
+      return { active: false, reason: "unsupported-url" };
+    }
+
+    activeSessions.set(message.tabId, {
+      tabId: message.tabId,
+      url: tab.url,
+      startedAt: Date.now()
+    });
+
+    await browser.sidebarAction.open();
+    return { active: true };
+  }
+
+  if (message.type === "DEACTIVATE_SESSION") {
+    activeSessions.delete(message.tabId);
+    return { active: false };
+  }
+
+  if (message.type === "SESSION_STATUS") {
+    return { active: activeSessions.has(message.tabId) };
+  }
+
+  return undefined;
+});
+
+browser.tabs.onRemoved.addListener((tabId) => activeSessions.delete(tabId));

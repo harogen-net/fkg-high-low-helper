@@ -1,0 +1,188 @@
+# High-Low Assistant Project Overview
+
+最終更新: 2026-12-12
+
+## 目的
+
+ブラウザーゲーム内の高低ミニゲームに対し、判断ポイントごとの状況を分析し、ハイまたはローの推奨選択を支援するFirefox拡張機能を作る。
+
+ゲームはCanvas内で展開される。ツールは常時監視せず、対象URLを開いたユーザーが明示的に起動する。
+
+## 技術方針
+
+- Firefox WebExtension
+- Manifest V3
+- TypeScriptではなく、現在は静的JavaScript/HTML/CSS
+- ユーザー操作時だけキャプチャと状態確認を行う
+- 特定URLのみ有効化
+- ゲーム固有ルールと確率計算を分離
+- 自動認識より手動補正可能な状態を優先
+- 個人情報や外部通信を使用しない
+
+## 現在の状態
+
+最小の拡張機能の箱が作成済み。
+
+現在実装済み:
+
+- ツールバーポップアップ
+- サイドバー
+- 対象URL判定の骨組み
+- セッション開始・終了
+- タブからのCanvas数確認要求
+- 静的ビルドスクリプト
+- ビルド済み `dist/` 出力
+
+未実装:
+
+- 実際のゲームURL
+- Canvas領域のキャプチャ
+- カード認識
+- カード状態管理
+- ゲーム固有ルール
+- ハイロー確率計算
+- 自動判断表示
+- 認識修正UI
+- セッション履歴保存
+
+## ディレクトリ
+
+```text
+project-root/
+├── PROJECT_OVERVIEW.md
+├── ss/
+│   └── Screenshot ...png
+└── extension/
+    ├── manifest.json
+    ├── package.json
+    ├── README.md
+    ├── scripts/build.mjs
+    ├── src/
+    │   ├── background/
+    │   ├── content/
+    │   ├── popup/
+    │   ├── shared/
+    │   └── sidepanel/
+    └── dist/
+```
+
+## アーキテクチャ
+
+```text
+Popup
+  ↓ セッション開始要求
+Background
+  ↓ 対象URL確認とセッション管理
+Sidebar
+  ↓ キャプチャ/認識要求
+Content Script
+  ↓ Canvas存在確認
+Recognition
+  ↓ 将来実装
+GameState
+  ↓ 将来実装
+RuleEngine
+  ↓ 将来実装
+ProbabilityEngine
+  ↓ 将来実装
+Sidebarへ判断結果を表示
+```
+
+責務:
+
+- Popup: 対象URL確認とセッション開始
+- Background: URLポリシー、セッションライフサイクル、メッセージ仲介
+- Content Script: 対象ページ内でCanvas等の状態確認
+- Sidebar: キャプチャ操作、判断表示、手動修正
+- Recognition: Canvas画像からカード情報へ変換
+- GameState: 残りカード、公開カード、ターン履歴を保持
+- RuleEngine: ミニゲーム固有ルールを処理
+- ProbabilityEngine: ハイロー選択肢の確率と期待値を計算
+
+## 起動フロー
+
+1. ツールバーのポップアップを開く
+2. 現在のタブURLが対象か確認する
+3. 対象ならセッションを開始する
+4. サイドバーを開く
+5. ユーザーがキャプチャ確認または入力を行う
+6. 認識結果を確認・修正する
+7. 判断結果を表示する
+
+常時監視やCanvasイベント監視は行わない。
+
+## ビルドと開発読み込み
+
+拡張機能ディレクトリへ移動してビルドする:
+
+```powershell
+cd extension
+npm run build
+```
+
+Firefoxの `about:debugging#/runtime/this-firefox` を開き、`Load Temporary Add-on` から `extension/dist/manifest.json` を選択する。
+
+## 対象URLの更新箇所
+
+実際のゲームURLが確定したら、最低限以下を更新する。
+
+- `extension/manifest.json`
+  - `host_permissions`
+  - `content_scripts.matches`
+- `extension/src/shared/urlPolicy.js`
+  - `enabledHosts`
+  - 必要ならパス判定
+- `extension/src/background/background.js`
+  - `enabledHosts`
+
+Firefox拡張のビルド後は、対象ページを再読み込みまたは拡張機能を再読み込みする。
+
+## 決定済み事項
+
+- Firefox拡張機能にする
+- 特定URLのみ有効化する
+- ユーザー操作を起点に起動する
+- サイドバーを主画面にする
+- ミニゲームのルール確定まではルール計算を実装しない
+- 認識と確率計算を分離する
+- 将来的な手動修正に対応する
+
+## Git状態
+
+- リポジトリ初期化済み
+- 初回コミット済み: `c31d34b Initial commit: Firefox extension scaffold`
+- 現在のブランチ: `master`
+- リモートリポジトリ未設定
+- 作業ツリーがクリーンな状態で開始できる
+
+## 未決事項
+
+- 実ゲームのURLとドメイン
+- ミニゲームの正式ルール
+- 初期山札構成
+- カードの大小の定義
+- 引き分け時の処理
+- 使用済みカードの除外タイミング
+- Canvasキャプチャ方式
+- 自動認識と手動入力の優先度
+- 高低以外のスコアや特殊効果
+- セッション履歴の保存期間
+
+## 次の作業候補
+
+最優先は実ゲームのルール確定ではなく、対象ページのCanvas取得を検証すること。
+
+1. 実URLを設定する
+2. 対象URLでポップアップを起動する
+3. サイドバーを開く
+4. ページ内のCanvas要素数を取得する
+5. 取得可能な画像領域を確認する
+6. カード領域の座標プロファイルを追加する
+
+## 再開時の最初の確認
+
+- この文書とREADMEを読む
+- 対象URLが未確定か確認する
+- `npm run build` を実行する
+- ブラウザーの一時アドオンとして読み込む
+- 対象URLでポップアップとサイドバーの動作を確認する

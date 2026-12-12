@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="sidepanel.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <p class="eyebrow">SESSION</p>
+          <h1>High-Low Assistant</h1>
+        </div>
+        <button id="closeSession" type="button">終了</button>
+      </header>
+
+      <section aria-labelledby="captureHeading">
+        <h2 id="captureHeading">状態</h2>
+        <div class="status-row">
+          <span>セッション</span>
+          <strong id="sessionStatus">確認中</strong>
+        </div>
+        <div class="status-row">
+          <span>Canvas数</span>
+          <strong id="canvasCount">未取得</strong>
+        </div>
+        <button id="capture" type="button">キャプチャ確認</button>
+      </section>
+
+      <section aria-labelledby="resultHeading">
+        <h2 id="resultHeading">判断結果</h2>
+        <div class="empty-result">
+          ゲームルール確定後に、ハイロー判定を表示します。
+        </div>
+      </section>
+    </main>
+    <script src="sidepanel.js"></script>
+  </body>
+</html>
