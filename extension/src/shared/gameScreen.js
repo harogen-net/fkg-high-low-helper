@@ -8,7 +8,12 @@ const SCREEN_PROFILE = {
   baseHeight: BASE_HEIGHT,
   publicCard: { x: 0.186, y: 0.350, width: 0.139, height: 0.347 },
   hiddenCard: { x: 0.511, y: 0.347, width: 0.135, height: 0.351 },
-  suitTable: { x: 0.716, y: 0.022, width: 0.277, height: 0.275 }
+  suitTable: { x: 0.716, y: 0.022, width: 0.277, height: 0.275 },
+  actions: {
+    high: { x: 0.070, y: 0.745, width: 0.205, height: 0.125 },
+    low: { x: 0.340, y: 0.745, width: 0.205, height: 0.125 },
+    pass: { x: 0.610, y: 0.745, width: 0.205, height: 0.125 }
+  }
 };
 
 function rectAt(rect) {

@@ -72,7 +72,7 @@ function analyzeTable(context) {
   renderTable();
 }
 
-function calculateDecision() {
+async function calculateDecision() {
   const publicRank = Number(publicRankInput.value);
   const publicSuit = publicSuitInput.value;
   const hiddenSuit = hiddenSuitInput.value;
@@ -106,6 +106,15 @@ function calculateDecision() {
   const candidates = decision.candidates;
 
   if (action.action === "game-set") {
+    const tabs = await browser.tabs.query({ active: true, currentWindow: true });
+    const tab = tabs[0];
+
+    if (tab?.id) {
+      await browser.tabs.sendMessage(tab.id, {
+        type: "CLEAR_ACTION_OVERLAY"
+      }).catch(() => undefined);
+    }
+
     result.textContent = "このスートでは残り候補カードがありません。ゲームセットを確認してください。";
     return;
   }
@@ -116,6 +125,22 @@ function calculateDecision() {
     pass: "パス",
     equal: "どちらでも同確率"
   };
+
+  const tabs = await browser.tabs.query({ active: true, currentWindow: true });
+  const tab = tabs[0];
+
+  if (tab?.id) {
+    if (["high", "low", "pass"].includes(action.action)) {
+      await browser.tabs.sendMessage(tab.id, {
+        type: "SHOW_ACTION_OVERLAY",
+        action: action.action
+      }).catch(() => undefined);
+    } else {
+      await browser.tabs.sendMessage(tab.id, {
+        type: "CLEAR_ACTION_OVERLAY"
+      }).catch(() => undefined);
+    }
+  }
 
   result.innerHTML = `
     <strong>推奨: ${labels[action.action]}</strong>${action.guaranteed ? "（勝利確定）" : ""}<br>
@@ -223,6 +248,10 @@ closeButton.addEventListener("click", async () => {
       type: "DEACTIVATE_SESSION",
       tabId: tab.id
     });
+
+    await browser.tabs.sendMessage(tab.id, {
+      type: "CLEAR_ACTION_OVERLAY"
+    }).catch(() => undefined);
   }
 
   sessionStatus.textContent = "終了";
