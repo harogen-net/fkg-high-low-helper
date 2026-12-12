@@ -122,20 +122,18 @@ npm run build
 
 Firefoxの `about:debugging#/runtime/this-firefox` を開き、`Load Temporary Add-on` から `extension/dist/manifest.json` を選択する。
 
-## 対象URLの更新箇所
+## 対象URL設定
 
-実際のゲームURLが確定したら、最低限以下を更新する。
+対象URLは `https://play.games.dmm.co.jp/game/flower-x` に設定済みです。
 
-- `extension/manifest.json`
-  - `host_permissions`
-  - `content_scripts.matches`
-- `extension/src/shared/urlPolicy.js`
-  - `enabledHosts`
-  - 必要ならパス判定
-- `extension/src/background/background.js`
-  - `enabledHosts`
+- ホスト: `play.games.dmm.co.jp`
+- パス: `/game/flower-x`
+- 設定箇所:
+  - `extension/manifest.json`
+  - `extension/src/shared/urlPolicy.js`
+  - `extension/src/background/background.js`
 
-Firefox拡張のビルド後は、対象ページを再読み込みまたは拡張機能を再読み込みする。
+Firefox拡張のビルド後は、対象ページを再読み込みまたは拡張機能を再読み込みします。
 
 ## 決定済み事項
 
@@ -157,7 +155,6 @@ Firefox拡張のビルド後は、対象ページを再読み込みまたは拡�
 
 ## 未決事項
 
-- 実ゲームのURLとドメイン
 - ミニゲームの正式ルール
 - 初期山札構成
 - カードの大小の定義
@@ -172,8 +169,7 @@ Firefox拡張のビルド後は、対象ページを再読み込みまたは拡�
 
 最優先は実ゲームのルール確定ではなく、対象ページのCanvas取得を検証すること。
 
-1. 実URLを設定する
-2. 対象URLでポップアップを起動する
+1. 対象URLでポップアップを起動する
 3. サイドバーを開く
 4. ページ内のCanvas要素数を取得する
 5. 取得可能な画像領域を確認する
@@ -182,7 +178,7 @@ Firefox拡張のビルド後は、対象ページを再読み込みまたは拡�
 ## 再開時の最初の確認
 
 - この文書とREADMEを読む
-- 対象URLが未確定か確認する
+- 対象URLが `https://play.games.dmm.co.jp/game/flower-x` に設定済みか確認する
 - `npm run build` を実行する
 - ブラウザーの一時アドオンとして読み込む
 - 対象URLでポップアップとサイドバーの動作を確認する

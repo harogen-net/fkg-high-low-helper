@@ -15,12 +15,12 @@
 - 常時監視しない
 - ゲームルールと確率計算を分離する
 - 最初は自動認識よりユーザー修正可能な入力を優先する
-- 対象URLが確定するまでプレースホルダーを維持する
+- 対象URLは `https://play.games.dmm.co.jp/game/flower-x` に設定済み
 
 ## Known Placeholder
 
-- `example.invalid`
-- `high-low-assistant@example.invalid`
+- `play.games.dmm.co.jp/game/flower-x`
+- `high-low-assistant@harogen-net.github.io`
 
 ## Source Image
 

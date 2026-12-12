@@ -1,6 +1,6 @@
 export const URL_POLICY = {
-  enabledHosts: ["example.invalid"],
-  enabledPaths: ["/"]
+  enabledHosts: ["play.games.dmm.co.jp"],
+  enabledPaths: ["/game/flower-x"]
 };
 
 export function isEnabledUrl(url) {
@@ -8,7 +8,12 @@ export function isEnabledUrl(url) {
 
   try {
     const target = new URL(url);
-    return URL_POLICY.enabledHosts.includes(target.hostname);
+    const hostEnabled = URL_POLICY.enabledHosts.includes(target.hostname);
+    const pathEnabled = URL_POLICY.enabledPaths.some((path) =>
+      target.pathname === path || target.pathname.startsWith(`${path}/`)
+    );
+
+    return hostEnabled && pathEnabled;
   } catch {
     return false;
   }

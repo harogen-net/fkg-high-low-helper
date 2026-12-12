@@ -27,8 +27,8 @@ npm run build
 
 ## 対象URL設定
 
-現在はプレースホルダーとして `example.invalid` と [src/shared/urlPolicy.js](src/shared/urlPolicy.js) に設定されています。
-ゲームの実URLが確定したら、`manifest.json` と URLポリシーを更新します。
+対象URLは `https://play.games.dmm.co.jp/game/flower-x` と [src/shared/urlPolicy.js](src/shared/urlPolicy.js) に設定されています。
+ホストは `play.games.dmm.co.jp`、パスは `/game/flower-x` を基準に判定します。
 
 ## 現在含まれる機能
 

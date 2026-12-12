@@ -21,7 +21,7 @@
 
 ## 現在の制約
 
-- 対象URLは `example.invalid`
+- 対象URLは `https://play.games.dmm.co.jp/game/flower-x`
 - 対象ホスト設定が複数ファイルに重複
 - カード認識は未実装
 - ゲームルールは未確認

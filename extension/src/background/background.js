@@ -1,10 +1,17 @@
-const enabledHosts = ["example.invalid"];
+const enabledHosts = ["play.games.dmm.co.jp"];
+const enabledPaths = ["/game/flower-x"];
 
 function isEnabledUrl(url) {
   if (!url) return false;
 
   try {
-    return enabledHosts.includes(new URL(url).hostname);
+    const target = new URL(url);
+    const hostEnabled = enabledHosts.includes(target.hostname);
+    const pathEnabled = enabledPaths.some((path) =>
+      target.pathname === path || target.pathname.startsWith(`${path}/`)
+    );
+
+    return hostEnabled && pathEnabled;
   } catch {
     return false;
   }
