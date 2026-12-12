@@ -19,6 +19,23 @@
 - リモートリポジトリ: `origin` / `https://github.com/harogen-net/fkg-high-low-helper.git`
 - 作業ツリーはクリーン
 
+## ゲームルール確定状況
+
+[GAME_RULES.md](GAME_RULES.md) に確定ルールとデータモデルを記録済み。
+
+確定済み:
+
+- 52枚、ランク1から13、スート4種類
+- 同ランク勝利
+- ハイ、ロー、パス
+- 負けでゲーム終了
+- 残り0枚でゲームセット
+
+未確定:
+
+- パス後の処理
+- パスにペナルティや回数制限があるか
+
 ## 現在の制約
 
 - 対象URLは `https://play.games.dmm.co.jp/game/flower-x`
